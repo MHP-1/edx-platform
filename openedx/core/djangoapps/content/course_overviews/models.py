@@ -278,9 +278,9 @@ class CourseOverview(TimeStampedModel):
         course_overview.force_on_flexible_peer_openassessments = course.force_on_flexible_peer_openassessments
 
         # Added by developer
-        category = CourseDetails.fetch_about_attribute(course.id, 'course_category')
-        subject = CourseDetails.fetch_about_attribute(course.id, 'subject')
-        difficulty = CourseDetails.fetch_about_attribute(course.id, 'difficulty')
+        # Studio stores these under the original about-attribute keys ('course_category', 'difficulty').
+        speciality = CourseDetails.fetch_about_attribute(course.id, 'course_category')
+        course_level = CourseDetails.fetch_about_attribute(course.id, 'difficulty')
         duration = CourseDetails.fetch_about_attribute(course.id, 'duration')
         certificate_duration = CourseDetails.fetch_about_attribute(course.id, 'certificate_duration')
         subscription_enabled = CourseDetails.fetch_about_attribute(course.id, 'subscription_enabled')
@@ -295,9 +295,8 @@ class CourseOverview(TimeStampedModel):
         video_url = CourseDetails.fetch_about_attribute(course.id, 'video_url')
         subscription_enabled = True if subscription_enabled == 'true' else False
         data = {
-            'category': category,
-            'subject': subject,
-            'difficulty': difficulty,
+            'speciality': speciality,
+            'course_level': course_level,
             'duration': duration,
             'certificate_duration': certificate_duration,
             'subscription_enabled': subscription_enabled,

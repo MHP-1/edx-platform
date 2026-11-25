@@ -39,7 +39,6 @@ function(ValidatingView, CodeMirror, _, $, ui, DateUtils, FileUploadModel,
             this.$el.find('#certificates-display-behavior').val(this.model.get('certificates_display_behavior'));
             // Added by developer
             this.$el.find('#course_category').val(this.model.get('course_category'));
-            this.$el.find('#subject').val(this.model.get('subject'));
             this.$el.find('#difficulty').val(this.model.get('difficulty'));
             this.$el.find('#duration').val(this.model.get('duration'));
             this.$el.find('#certificate_duration').val(this.model.get('certificate_duration'));
@@ -187,7 +186,6 @@ function(ValidatingView, CodeMirror, _, $, ui, DateUtils, FileUploadModel,
 
             // Added by developer
             this.$el.find('#' + this.fieldToSelectorMap['course_category']).val(this.model.get('course_category'));
-            this.$el.find('#' + this.fieldToSelectorMap['subject']).val(this.model.get('subject'));
             this.$el.find('#' + this.fieldToSelectorMap['difficulty']).val(this.model.get('difficulty'));
             this.$el.find('#' + this.fieldToSelectorMap['duration']).val(this.model.get('duration'));
             this.$el.find('#' + this.fieldToSelectorMap['certificate_duration']).val(this.model.get('certificate_duration'));
@@ -239,7 +237,6 @@ function(ValidatingView, CodeMirror, _, $, ui, DateUtils, FileUploadModel,
             course_learning_info: 'course-learning-info',
             // Added by developer
             course_category: 'course_category',
-            subject: 'subject',
             difficulty: 'difficulty',
             duration: 'duration',
             certificate_duration: 'certificate_duration',
@@ -409,7 +406,6 @@ function(ValidatingView, CodeMirror, _, $, ui, DateUtils, FileUploadModel,
             case 'course-duration':
             case 'course-description':
             case 'course_category':
-            case 'subject':
             case 'difficulty':
             case 'duration':
             case 'certificate_duration':
