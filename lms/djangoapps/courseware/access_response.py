@@ -303,3 +303,15 @@ class OldMongoAccessError(AccessError):
             course_name=courselike.display_name_with_default,
         )
         super().__init__(error_code, developer_message, user_message)
+
+
+class InstallmentOverdueError(AccessError):
+    """
+    Access denied because the learner has an overdue course fee installment.
+    MedicsAcademy customization, see custom-extensions/shoppingcart/installments.
+    """
+    def __init__(self):
+        error_code = 'installment_overdue'
+        developer_message = 'User has an overdue installment for this course'
+        user_message = _('Your access has stopped because an installment is overdue.')
+        super().__init__(error_code, developer_message, user_message)
