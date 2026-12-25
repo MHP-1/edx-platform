@@ -161,6 +161,8 @@ def get_prerequisite_courses_display(course_block):
         for course_id in course_block.pre_requisite_courses:
             course_key = CourseKey.from_string(course_id)
             required_course_block = modulestore().get_course(course_key)
+            if required_course_block is None:  # it was deleted, so nobody can be asked to complete it
+                continue
             prc = {
                 'key': course_key,
                 'display': get_course_display_string(required_course_block)

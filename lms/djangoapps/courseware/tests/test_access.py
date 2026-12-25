@@ -870,12 +870,12 @@ class CourseOverviewAccessTestCase(ModuleStoreTestCase):
         if user_attr_name == 'user_staff' and action == 'see_exists':
             # always checks staff role, and if the course has started, check the duration configuration
             if course_attr_name == 'course_started':
-                num_queries = 2
+                num_queries = 3  # + overdue installments (MedicsAcademy)
             else:
                 num_queries = 1
         elif user_attr_name == 'user_normal' and action == 'see_exists':
             if course_attr_name == 'course_started':
-                num_queries = 4
+                num_queries = 5  # + overdue installments (MedicsAcademy)
             else:
                 # checks staff role and enrollment data
                 num_queries = 2
@@ -940,15 +940,15 @@ class CourseOverviewAccessTestCase(ModuleStoreTestCase):
 
         if user_attr_name == 'user_staff':
             if course_attr_name == 'course_started':
-                # read: CourseAccessRole + django_comment_client.Role
-                num_queries = 2
+                # read: CourseAccessRole + django_comment_client.Role + overdue installments (MedicsAcademy)
+                num_queries = 3
             else:
                 # read: CourseAccessRole + EnterpriseCourseEnrollment
                 num_queries = 2
         elif user_attr_name == 'user_normal':
             if course_attr_name == 'course_started':
-                # read: CourseAccessRole + django_comment_client.Role + FBEEnrollmentExclusion + CourseMode
-                num_queries = 4
+                # read: CourseAccessRole + django_comment_client.Role + FBEEnrollmentExclusion + CourseMode + overdue installments (MedicsAcademy)
+                num_queries = 5
             else:
                 # read: CourseAccessRole + CourseEnrollmentAllowed + EnterpriseCourseEnrollment
                 num_queries = 3
