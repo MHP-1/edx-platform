@@ -30,6 +30,7 @@ from lms.djangoapps.courseware.access import has_access
 from lms.djangoapps.courseware.access_response import (
     AuthenticationRequiredAccessError,
     EnrollmentRequiredAccessError,
+    InstallmentOverdueError,
     MilestoneAccessError,
     OldMongoAccessError,
     StartDateError
@@ -243,6 +244,10 @@ def check_course_access_with_redirect(course, user, action, check_if_enrolled=Fa
                 dashboard_url=reverse('dashboard'),
                 params=params.urlencode(),
             ), access_response)
+
+        # MedicsAcademy: send learners with an overdue installment to the page where they can pay it
+        if isinstance(access_response, InstallmentOverdueError):
+            raise CourseAccessRedirect(reverse('shoppingcart:installment_list'), access_response)
 
         # Redirect if the user must answer a survey before entering the course.
         if isinstance(access_response, MilestoneAccessError):

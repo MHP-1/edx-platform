@@ -22,6 +22,7 @@ from xblock.core import XBlock
 
 from lms.djangoapps.courseware.access_response import (
     IncorrectPartitionGroupError,
+    InstallmentOverdueError,
     MilestoneAccessError,
     MobileAvailabilityError,
     NoAllowedPartitionGroupsError,
@@ -43,6 +44,7 @@ from lms.djangoapps.mobile_api.models import IgnoreMobileAvailableFlagConfig
 from lms.djangoapps.courseware.toggles import course_is_invitation_only
 from openedx.core.djangoapps.content.course_overviews.models import CourseOverview
 from openedx.features.course_duration_limits.access import check_course_expired
+from shoppingcart.installments.access import is_course_blocked
 from common.djangoapps.student import auth
 from common.djangoapps.student.models import CourseEnrollmentAllowed
 from common.djangoapps.student.roles import (
@@ -393,6 +395,11 @@ def _has_access_course(user, action, courselike):
                 return staff_access
             else:
                 return has_not_expired
+
+        # MedicsAcademy: no access while a course fee installment is overdue.
+        if is_course_blocked(user, courselike.id):
+            staff_access = _has_staff_access_to_block(user, courselike, courselike.id)
+            return staff_access if staff_access else InstallmentOverdueError()
 
         return ACCESS_GRANTED
 
